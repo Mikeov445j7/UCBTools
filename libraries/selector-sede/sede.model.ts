@@ -3,3 +3,8 @@ export interface Sede {
   sigla: string;
   nombre: string;
 }
+
+export interface SelectorSedeEstado {
+  cargando?: boolean;
+  error?: string | null;
+}

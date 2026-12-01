@@ -45,17 +45,21 @@
         <ucb-tarjeta-seleccion
           class="item-tarjeta"
           *ngFor="let item of titulaciones; let i = index"
-          [seleccionada]="indiceSeleccionado === i"
-          [inactiva]="indiceSeleccionado !== null && indiceSeleccionado !== i"
-          textoCinta="✓ SELECCIONADO"
-          [tagIzquierdo]="item.siglaCarrera || 'CARRERA'"
-          [tagDerecho]="(item.nomRegional || 'Sede') + (item.siglaRegional ? ' (' + item.siglaRegional + ')' : '')"
-          [titulo]="item.nombreCarrera || 'Carrera Universitaria'"
-          [subtitulo]="item.nomFacultad || item.nombreFacultad || 'Facultad UCB'"
-          metaPrincipalEtiqueta="Defensa:"
-          [metaPrincipalValor]="item.fechaDefensa || 'Sin fecha'"
-          [badgeDerecha]="'Estado ' + (item.estadoTramite ?? 0)"
-          tipoBadge="amarillo"
+          [datos]="{
+            tagIzquierdo: item.siglaCarrera || 'CARRERA',
+            tagDerecho: (item.nomRegional || 'Sede') + (item.siglaRegional ? ' (' + item.siglaRegional + ')' : ''),
+            titulo: item.nombreCarrera || 'Carrera Universitaria',
+            subtitulo: item.nomFacultad || item.nombreFacultad || 'Facultad UCB',
+            metaPrincipalEtiqueta: 'Defensa:',
+            metaPrincipalValor: item.fechaDefensa || 'Sin fecha',
+            badgeDerecha: 'Estado ' + (item.estadoTramite ?? 0),
+            tipoBadge: 'amarillo'
+          }"
+          [estado]="{
+            seleccionada: indiceSeleccionado === i,
+            inactiva: indiceSeleccionado !== null && indiceSeleccionado !== i,
+            textoCinta: '✓ SELECCIONADO'
+          }"
           (seleccionar)="seleccionarTitulacion(item, i)">
         </ucb-tarjeta-seleccion>
       </div>

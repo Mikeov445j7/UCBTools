@@ -243,19 +243,12 @@
             <div class="grid-tarjetas-seleccion-demo">
               <ucb-tarjeta-seleccion
                 *ngFor="let t of tarjetasDemo; let i = index"
-                [seleccionada]="indiceTarjetaSeleccionada === i"
-                [inactiva]="indiceTarjetaSeleccionada !== null && indiceTarjetaSeleccionada !== i"
-                textoCinta="✓ SELECCIONADA"
-                [tagIzquierdo]="t.tagIzquierdo"
-                [tagDerecho]="t.tagDerecho"
-                [titulo]="t.titulo"
-                [subtitulo]="t.subtitulo"
-                [subtituloCursiva]="t.subtituloCursiva"
-                [metaPrincipalEtiqueta]="t.metaPrincipalEtiqueta"
-                [metaPrincipalValor]="t.metaPrincipalValor"
-                [metaSecundarioIzquierda]="t.metaSecundarioIzquierda"
-                [badgeDerecha]="t.badgeDerecha"
-                [tipoBadge]="t.tipoBadge"
+                [datos]="t"
+                [estado]="{
+                  seleccionada: indiceTarjetaSeleccionada === i,
+                  inactiva: indiceTarjetaSeleccionada !== null && indiceTarjetaSeleccionada !== i,
+                  textoCinta: '✓ SELECCIONADA'
+                }"
                 (seleccionar)="seleccionarTarjetaDemo(t, i)">
               </ucb-tarjeta-seleccion>
             </div>
@@ -298,6 +291,15 @@
                   <li><code>ucb-tarjeta-perfil</code> — Expediente completo del acta seleccionada con modo split-screen.</li>
                 </ul>
               </div>
+            </div>
+            <div class="col-contrato" style="margin-top: 12px;">
+              <h4>📥 Entradas (<code>&#64;Input</code>) y 📤 Salidas (<code>&#64;Output</code>)</h4>
+              <ul>
+                <li><code>ucb-gestion-actas</code>: Sin <code>&#64;Input()</code> ni <code>&#64;Output()</code> (contenedor autónomo).</li>
+                <li><code>ucb-combobox-estudiantes</code>: <strong>Entrada:</strong> <code>label: string</code> · <strong>Salida:</strong> <code>estudianteSeleccionado: PersonaDto</code> (<code>&#123; idPersona, ci, nombreCompleto, ... &#125;</code>).</li>
+                <li><code>ucb-tarjeta-seleccion</code>: <strong>Entradas:</strong> <code>datos: TarjetaSeleccionDatos</code> (<code>&#123; titulo, subtitulo?, subtituloCursiva?, tagIzquierdo?, tagDerecho?, metaPrincipalEtiqueta?, metaPrincipalValor?, metaSecundarioIzquierda?, badgeDerecha?, tipoBadge? &#125;</code>), <code>estado: TarjetaSeleccionEstado</code> (<code>&#123; seleccionada?, inactiva?, textoCinta? &#125;</code>) · <strong>Salida:</strong> <code>seleccionar: void</code>.</li>
+                <li><code>ucb-tarjeta-perfil</code>: <strong>Entradas:</strong> <code>persona: PersonaPerfil</code>, <code>detalles: TarjetaDetalle[]</code>, <code>secciones: TarjetaSeccion[]</code> · <strong>Salidas:</strong> Ninguna.</li>
+              </ul>
             </div>
           </mat-card-content>
         </mat-card>
@@ -346,6 +348,14 @@
                 </ul>
               </div>
             </div>
+            <div class="col-contrato" style="margin-top: 12px;">
+              <h4>📥 Entradas (<code>&#64;Input</code>) y 📤 Salidas (<code>&#64;Output</code>)</h4>
+              <ul>
+                <li><code>ucb-gestion-nominaciones</code>: Sin <code>&#64;Input()</code> ni <code>&#64;Output()</code> (contenedor autónomo).</li>
+                <li><code>ucb-formulario-nominacion</code>: <strong>Entradas:</strong> <code>nominacionAEditar: NominacionDto | null</code>, <code>sedes: SedeOption[]</code> · <strong>Salidas:</strong> <code>guardar: NominacionDto</code>, <code>cancelar: void</code>.</li>
+                <li><code>ucb-tarjeta-perfil</code>: <strong>Entradas:</strong> <code>persona: PersonaPerfil</code>, <code>detalles: TarjetaDetalle[]</code>, <code>secciones: TarjetaSeccion[]</code> · <strong>Salidas:</strong> Ninguna.</li>
+              </ul>
+            </div>
           </mat-card-content>
         </mat-card>
 
@@ -388,6 +398,13 @@
                   <li>Visualización y edición de: Taller de Grado, Nota Taller, Plan de Estudios, Actas de Defensa, Resolución, Solicitud Completa, Timeline y Observaciones.</li>
                 </ul>
               </div>
+            </div>
+            <div class="col-contrato" style="margin-top: 12px;">
+              <h4>📥 Entradas (<code>&#64;Input</code>) y 📤 Salidas (<code>&#64;Output</code>)</h4>
+              <ul>
+                <li><code>ucb-gestion-titulaciones</code>: Sin <code>&#64;Input()</code> ni <code>&#64;Output()</code> (contenedor autónomo).</li>
+                <li><code>ucb-tarjeta-editable-titulacion</code>: <strong>Entradas:</strong> <code>tramite: TramiteTitulacionDto</code>, <code>guardando: boolean</code> · <strong>Salidas:</strong> <code>guardar: TramiteTitulacionDto</code>, <code>cancelar: void</code>.</li>
+              </ul>
             </div>
           </mat-card-content>
         </mat-card>
@@ -436,6 +453,14 @@
                   <li>Gestión de roles y etapas administrativas UCB.</li>
                 </ul>
               </div>
+            </div>
+            <div class="col-contrato" style="margin-top: 12px;">
+              <h4>📥 Entradas (<code>&#64;Input</code>) y 📤 Salidas (<code>&#64;Output</code>)</h4>
+              <ul>
+                <li><code>ucb-gestion-autorizaciones</code>: Sin <code>&#64;Input()</code> ni <code>&#64;Output()</code> (contenedor autónomo).</li>
+                <li><code>ucb-combobox-usuarios</code>: <strong>Entrada:</strong> <code>label: string</code> · <strong>Salida:</strong> <code>usuarioSeleccionado: UsuarioDto</code>.</li>
+                <li><code>ucb-formulario-autorizacion</code>: <strong>Entradas:</strong> <code>autorizacionAEditar: AutorizacionDto | null</code>, <code>idPersonaDefecto: number | null</code>, <code>sedes: SedeOption[]</code> (<code>&#123; idRegional, nomRegional, siglaRegional &#125;</code>) · <strong>Salidas:</strong> <code>guardar: AutorizacionDto</code>, <code>cancelar: void</code>.</li>
+              </ul>
             </div>
           </mat-card-content>
         </mat-card>

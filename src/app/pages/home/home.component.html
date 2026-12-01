@@ -10,8 +10,7 @@
   <ucb-selector-sede
     [sedes]="sedes"
     [sedeSeleccionada]="sedeSeleccionada"
-    [cargando]="cargando"
-    [error]="error"
+    [estado]="{ cargando: cargando, error: error }"
     (sedeChange)="manejarCambioSede($event)"
     (reintentar)="cargarSedes()"
   ></ucb-selector-sede>

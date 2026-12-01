@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
-import { TipoBadgeTarjeta } from './tarjeta-seleccion.model';
+import { TarjetaSeleccionDatos, TarjetaSeleccionEstado } from './tarjeta-seleccion.model';
 
 @Component({
   selector: 'ucb-tarjeta-seleccion',
@@ -9,22 +9,8 @@ import { TipoBadgeTarjeta } from './tarjeta-seleccion.model';
   styleUrls: ['./tarjeta-seleccion.component.scss'],
 })
 export class TarjetaSeleccionComponent {
-  @Input() seleccionada = false;
-  @Input() inactiva = false;
-  @Input() textoCinta = '✓ SELECCIONADO';
-
-  @Input() tagIzquierdo = '';
-  @Input() tagDerecho = '';
-
-  @Input() titulo = '';
-  @Input() subtitulo = '';
-  @Input() subtituloCursiva = false;
-
-  @Input() metaPrincipalEtiqueta = 'Defensa:';
-  @Input() metaPrincipalValor = 'Sin fecha';
-  @Input() metaSecundarioIzquierda = '';
-  @Input() badgeDerecha = '';
-  @Input() tipoBadge: TipoBadgeTarjeta = 'amarillo';
+  @Input() datos: TarjetaSeleccionDatos = { titulo: '' };
+  @Input() estado: TarjetaSeleccionEstado = {};
 
   @Output() seleccionar = new EventEmitter<void>();
 

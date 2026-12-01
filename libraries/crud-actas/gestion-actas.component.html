@@ -46,19 +46,23 @@
         <ucb-tarjeta-seleccion
           class="item-tarjeta"
           *ngFor="let item of actas; let i = index"
-          [seleccionada]="indiceSeleccionado === i"
-          [inactiva]="indiceSeleccionado !== null && indiceSeleccionado !== i"
-          textoCinta="✓ ACTA SELECCIONADA"
-          [tagIzquierdo]="(item.sigla || 'ACTA') + ' · N° ' + (item.numeroTesis || 'S/N')"
-          [tagDerecho]="item.nomRegional || 'Sede UCB'"
-          [titulo]="item.nombreCarrera || 'Carrera Universitaria'"
-          [subtitulo]="limpiarTexto(item.nombreTesis)"
-          [subtituloCursiva]="true"
-          metaPrincipalEtiqueta="Defensa:"
-          [metaPrincipalValor]="formatearFechaHora(item.fechaDefensa).texto"
-          [metaSecundarioIzquierda]="'📍 ' + (item.lugarDefensa || 'Sin lugar')"
-          [badgeDerecha]="'Nota: ' + (item.nota ?? 'S/N') + ' pts.'"
-          tipoBadge="verde"
+          [datos]="{
+            tagIzquierdo: (item.sigla || 'ACTA') + ' · N° ' + (item.numeroTesis || 'S/N'),
+            tagDerecho: item.nomRegional || 'Sede UCB',
+            titulo: item.nombreCarrera || 'Carrera Universitaria',
+            subtitulo: limpiarTexto(item.nombreTesis),
+            subtituloCursiva: true,
+            metaPrincipalEtiqueta: 'Defensa:',
+            metaPrincipalValor: formatearFechaHora(item.fechaDefensa).texto,
+            metaSecundarioIzquierda: '📍 ' + (item.lugarDefensa || 'Sin lugar'),
+            badgeDerecha: 'Nota: ' + (item.nota ?? 'S/N') + ' pts.',
+            tipoBadge: 'verde'
+          }"
+          [estado]="{
+            seleccionada: indiceSeleccionado === i,
+            inactiva: indiceSeleccionado !== null && indiceSeleccionado !== i,
+            textoCinta: '✓ ACTA SELECCIONADA'
+          }"
           (seleccionar)="seleccionarActa(item, i)">
         </ucb-tarjeta-seleccion>
       </div>

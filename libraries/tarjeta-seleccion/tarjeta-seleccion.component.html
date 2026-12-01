@@ -1,39 +1,39 @@
 <div
   class="tarjeta-seleccion"
-  [class.seleccionada]="seleccionada"
-  [class.inactiva]="inactiva"
+  [class.seleccionada]="estado.seleccionada"
+  [class.inactiva]="estado.inactiva"
   (click)="onClickTarjeta()"
 >
-  <div class="cinta-activa" *ngIf="seleccionada">
-    {{ textoCinta }}
+  <div class="cinta-activa" *ngIf="estado.seleccionada">
+    {{ estado.textoCinta || '✓ SELECCIONADO' }}
   </div>
 
   <div class="top-resumen">
-    <span class="sigla">{{ tagIzquierdo }}</span>
-    <span class="sede">{{ tagDerecho }}</span>
+    <span class="sigla">{{ datos.tagIzquierdo }}</span>
+    <span class="sede">{{ datos.tagDerecho }}</span>
   </div>
 
-  <h4 class="titulo">{{ titulo }}</h4>
-  <p class="subtitulo" [class.cursiva]="subtituloCursiva" *ngIf="subtitulo">
-    {{ subtitulo }}
+  <h4 class="titulo">{{ datos.titulo }}</h4>
+  <p class="subtitulo" [class.cursiva]="datos.subtituloCursiva" *ngIf="datos.subtitulo">
+    {{ datos.subtitulo }}
   </p>
 
   <div class="meta-resumen">
-    <div class="meta-fila-unica" *ngIf="!metaSecundarioIzquierda">
-      <span>{{ metaPrincipalEtiqueta }} <strong>{{ metaPrincipalValor }}</strong></span>
-      <span class="badge" [ngClass]="'badge-' + tipoBadge" *ngIf="badgeDerecha">
-        {{ badgeDerecha }}
+    <div class="meta-fila-unica" *ngIf="!datos.metaSecundarioIzquierda">
+      <span>{{ datos.metaPrincipalEtiqueta ?? 'Defensa:' }} <strong>{{ datos.metaPrincipalValor ?? 'Sin fecha' }}</strong></span>
+      <span class="badge" [ngClass]="'badge-' + (datos.tipoBadge || 'amarillo')" *ngIf="datos.badgeDerecha">
+        {{ datos.badgeDerecha }}
       </span>
     </div>
 
-    <ng-container *ngIf="metaSecundarioIzquierda">
+    <ng-container *ngIf="datos.metaSecundarioIzquierda">
       <div class="meta-fila-superior">
-        <span>{{ metaPrincipalEtiqueta }} <strong>{{ metaPrincipalValor }}</strong></span>
+        <span>{{ datos.metaPrincipalEtiqueta ?? 'Defensa:' }} <strong>{{ datos.metaPrincipalValor ?? 'Sin fecha' }}</strong></span>
       </div>
       <div class="meta-fila-inferior">
-        <span class="texto-secundario">{{ metaSecundarioIzquierda }}</span>
-        <span class="badge" [ngClass]="'badge-' + tipoBadge" *ngIf="badgeDerecha">
-          {{ badgeDerecha }}
+        <span class="texto-secundario">{{ datos.metaSecundarioIzquierda }}</span>
+        <span class="badge" [ngClass]="'badge-' + (datos.tipoBadge || 'amarillo')" *ngIf="datos.badgeDerecha">
+          {{ datos.badgeDerecha }}
         </span>
       </div>
     </ng-container>

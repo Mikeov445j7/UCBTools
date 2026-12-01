@@ -1,22 +1,22 @@
 <section class="selector-sede" aria-live="polite">
   <header class="selector-sede__header">
     <h2>Seleccione una sede</h2>
-    <span class="selector-sede__status">{{ cargando ? 'Cargando...' : 'Disponible' }}</span>
+    <span class="selector-sede__status">{{ estado.cargando ? 'Cargando...' : 'Disponible' }}</span>
   </header>
 
-  <div *ngIf="error" class="selector-sede__error">
-    <p>{{ error }}</p>
+  <div *ngIf="estado.error" class="selector-sede__error">
+    <p>{{ estado.error }}</p>
     <button type="button" class="selector-sede__retry" (click)="intentarOtraVez()">
       Reintentar
     </button>
   </div>
 
-  <div *ngIf="!error && cargando" class="selector-sede__loading">
+  <div *ngIf="!estado.error && estado.cargando" class="selector-sede__loading">
     <div class="selector-sede__spinner" aria-hidden="true"></div>
     <span>Cargando sedes...</span>
   </div>
 
-  <div *ngIf="!error && !cargando" class="selector-sede__options">
+  <div *ngIf="!estado.error && !estado.cargando" class="selector-sede__options">
     <button
       type="button"
       class="selector-sede__option"

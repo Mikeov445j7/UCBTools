@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
-import { Sede } from './sede.model';
+import { Sede, SelectorSedeEstado } from './sede.model';
 
 @Component({
   selector: 'ucb-selector-sede',
@@ -13,8 +13,7 @@ import { Sede } from './sede.model';
 export class SelectorSedeComponent {
   @Input() sedes: Sede[] = [];
   @Input() sedeSeleccionada: Sede | null = null;
-  @Input() cargando = false;
-  @Input() error: string | null = null;
+  @Input() estado: SelectorSedeEstado = { cargando: false, error: null };
 
   @Output() sedeChange = new EventEmitter<Sede | null>();
   @Output() reintentar = new EventEmitter<void>();
