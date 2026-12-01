@@ -1,11 +1,9 @@
-import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 
-import { ReporteAdrianComponent } from './compatibilidad/reporte-adrian.component';
+import { ReporteComponent } from './reporte.component';
 
 @NgModule({
-  declarations: [ReporteAdrianComponent],
-  imports: [CommonModule],
-  exports: [ReporteAdrianComponent],
+  imports: [ReporteComponent],
+  exports: [ReporteComponent],
 })
 export class ReportesModule {}

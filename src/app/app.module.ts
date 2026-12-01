@@ -4,7 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { SelectorSedeComponent } from '../../libraries/selector-sede';
-import { ReporteContainerComponent } from '../../libraries/reportes';
+import { ReporteComponent } from '../../libraries/reportes';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { PruebasOctavioComponent } from './components/pruebas-octavio/pruebas-octavio.component';
@@ -28,7 +28,7 @@ import { PruebasComponent } from './tests/tests-leonardo/pruebas/pruebas.compone
     HttpClientModule,
     SelectorSedeComponent,
     TestsModule,
-    ReporteContainerComponent,
+    ReporteComponent,
   ],
   providers: [],
   bootstrap: [AppComponent],

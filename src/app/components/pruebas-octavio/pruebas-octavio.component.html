@@ -1,7 +1,39 @@
 <section class="demo" aria-labelledby="demo-title">
   <header class="demo__header">
     <h2 id="demo-title">Reportes dinámicos</h2>
-    <span>Consulta las nominaciones de título y configura las columnas y filtros del reporte.</span>
+    <span>Elige una sede y selecciona una nominación para consultar su detalle.</span>
   </header>
-  <ucb-reporte-container reporteId="reporte-demo"></ucb-reporte-container>
+  <ucb-selector-sede
+    [sedes]="sedes" [sedeSeleccionada]="sedeSeleccionada"
+    [cargando]="cargandoSedes" [error]="errorSedes"
+    (sedeChange)="manejarCambioSede($event)" (reintentar)="cargarSedes()">
+  </ucb-selector-sede>
+
+  <h3>Nominaciones de título</h3>
+  <button type="button" class="demo__boton" [disabled]="cargando" (click)="cargarNominaciones()">Actualizar datos</button>
+  <p *ngIf="cargando" role="status">Cargando nominaciones…</p>
+  <p *ngIf="!cargando && !error && !nominaciones.length" role="status">No existen nominaciones disponibles.</p>
+  <div *ngIf="error" role="alert">
+    <p>{{ error }}</p>
+    <button type="button" class="demo__boton" (click)="cargarNominaciones()">Reintentar</button>
+  </div>
+  <p *ngIf="!sedeSeleccionada && !cargandoSedes && !errorSedes" role="status">Elige una sede para ver sus nominaciones.</p>
+  <ucb-reporte *ngIf="sedeSeleccionada && nominaciones.length && !cargando && !error"
+    [datos]="filas" [config]="arrayConfig" (filaSeleccionada)="seleccionarFila($event)">
+  </ucb-reporte>
+
+  <section #detalle popover="manual" class="demo__detalle" role="dialog" aria-modal="false"
+    aria-labelledby="detalle-titulo">
+    <header class="demo__detalle-header">
+      <h3 id="detalle-titulo">Detalle de la nominación</h3>
+      <button type="button" class="demo__cerrar" aria-label="Cerrar detalle" (click)="cerrarDetalle(true)">×</button>
+    </header>
+    <dl *ngIf="filaSeleccionada as fila" aria-live="polite">
+      <dt>Provisión nacional</dt><dd>{{ fila['provisionNacional'] || '—' }}</dd>
+      <dt>ID Subdepartamento</dt><dd>{{ fila['idSubdepto'] ?? '—' }}</dd>
+      <dt>Sede</dt><dd>{{ fila['idSede'] ?? '—' }}</dd>
+      <dt>Sexo</dt><dd>{{ fila['sexo'] ?? '—' }}</dd>
+      <dt>Fecha registro</dt><dd>{{ fila['fechaRegistro'] || '—' }}</dd>
+    </dl>
+  </section>
 </section>
